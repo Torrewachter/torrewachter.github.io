@@ -68,17 +68,6 @@ DESCRIPTION:Spelerspagina: https://torrewachter.github.io/elo/speler.html#
  Renckens_Yannick
 END:VEVENT
 BEGIN:VEVENT
-UID:ex5jxr@torrewachters
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261129
-DTEND;VALUE=DATE:20261130
-TRANSP:TRANSPARENT
-SUMMARY:Interclub KRST 1\, ronde 4
-DESCRIPTION:thuis tegen KBSK Brugge 3 · de opstelling is nog niet gekend\
- nSpelerspagina: https://torrewachter.github.io/elo/speler.html#Renckens_Y
- annick
-END:VEVENT
-BEGIN:VEVENT
 UID:ex5jxq@torrewachters
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261220
