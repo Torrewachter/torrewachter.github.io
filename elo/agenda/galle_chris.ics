@@ -111,9 +111,8 @@ DTSTAMP:20260101T000000Z
 DTSTART;TZID=Europe/Brussels:20261128T140000
 DTEND;TZID=Europe/Brussels:20261128T180000
 SUMMARY:Clubkampioenschap Reeks 1A\, ronde 8
-DESCRIPTION:met zwart tegen Volodymyr Kasianov (1748) · Café Den Arend\,
-  Polenplein 1\, Roeselare\, 14u\nSpelerspagina: https://torrewachter.gith
- ub.io/elo/speler.html#Galle_Chris
+DESCRIPTION:met zwart tegen Volodymyr Kasianov: remise\nSpelerspagina: htt
+ ps://torrewachter.github.io/elo/speler.html#Galle_Chris
 LOCATION:Café Den Arend\, Polenplein 1\, Roeselare
 END:VEVENT
 BEGIN:VEVENT

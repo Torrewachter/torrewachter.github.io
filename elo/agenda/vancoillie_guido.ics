@@ -111,9 +111,8 @@ DTSTAMP:20260101T000000Z
 DTSTART;TZID=Europe/Brussels:20261128T140000
 DTEND;TZID=Europe/Brussels:20261128T180000
 SUMMARY:Clubkampioenschap Reeks 1B\, ronde 8
-DESCRIPTION:met zwart tegen Frederique Lievens (1626) · Café Den Arend\,
-  Polenplein 1\, Roeselare\, 14u\nSpelerspagina: https://torrewachter.gith
- ub.io/elo/speler.html#Vancoillie_Guido
+DESCRIPTION:met zwart tegen Frederique Lievens: gewonnen\nSpelerspagina: h
+ ttps://torrewachter.github.io/elo/speler.html#Vancoillie_Guido
 LOCATION:Café Den Arend\, Polenplein 1\, Roeselare
 END:VEVENT
 BEGIN:VEVENT
