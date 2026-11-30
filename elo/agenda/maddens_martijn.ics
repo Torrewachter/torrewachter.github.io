@@ -78,6 +78,17 @@ DESCRIPTION:Spelerspagina: https://torrewachter.github.io/elo/speler.html#
  Maddens_Martijn
 END:VEVENT
 BEGIN:VEVENT
+UID:oqhx70@torrewachters
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261129
+DTEND;VALUE=DATE:20261130
+TRANSP:TRANSPARENT
+SUMMARY:Interclub KRST 1\, ronde 4
+DESCRIPTION:thuis tegen KBSK Brugge 3 · bord 1 tegen forfait: gewonnen\nS
+ pelerspagina: https://torrewachter.github.io/elo/speler.html#Maddens_Mart
+ ijn
+END:VEVENT
+BEGIN:VEVENT
 UID:oqhx71@torrewachters
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20261220
