@@ -121,9 +121,8 @@ DTSTAMP:20260101T000000Z
 DTSTART;TZID=Europe/Brussels:20261205T140000
 DTEND;TZID=Europe/Brussels:20261205T180000
 SUMMARY:Clubkampioenschap Reeks 1B\, ronde 9
-DESCRIPTION:met zwart tegen Steven Keirse (1887) · Café Den Arend\, Pole
- nplein 1\, Roeselare\, 14u\nSpelerspagina: https://torrewachter.github.io
- /elo/speler.html#Baert_Korneel
+DESCRIPTION:met zwart tegen Steven Keirse: verloren\nSpelerspagina: https:
+ //torrewachter.github.io/elo/speler.html#Baert_Korneel
 LOCATION:Café Den Arend\, Polenplein 1\, Roeselare
 END:VEVENT
 END:VCALENDAR

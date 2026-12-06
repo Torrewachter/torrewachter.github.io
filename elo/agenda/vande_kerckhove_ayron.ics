@@ -102,9 +102,8 @@ DTSTAMP:20260101T000000Z
 DTSTART;TZID=Europe/Brussels:20261205T140000
 DTEND;TZID=Europe/Brussels:20261205T180000
 SUMMARY:Clubkampioenschap Reeks 2B\, ronde 9
-DESCRIPTION:met zwart tegen Philip Maddens (1546) · Café Den Arend\, Pol
- enplein 1\, Roeselare\, 14u\nSpelerspagina: https://torrewachter.github.i
- o/elo/speler.html#Vande_Kerckhove_Ayron
+DESCRIPTION:met zwart tegen Philip Maddens: verloren\nSpelerspagina: https
+ ://torrewachter.github.io/elo/speler.html#Vande_Kerckhove_Ayron
 LOCATION:Café Den Arend\, Polenplein 1\, Roeselare
 END:VEVENT
 END:VCALENDAR
