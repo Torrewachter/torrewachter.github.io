@@ -125,17 +125,4 @@ DESCRIPTION:met wit tegen Korneel Baert: gewonnen\nSpelerspagina: https://
  torrewachter.github.io/elo/speler.html#Keirse_Steven
 LOCATION:Café Den Arend\, Polenplein 1\, Roeselare
 END:VEVENT
-BEGIN:VEVENT
-UID:1s2o3bm@torrewachters
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Rapid & Blitz Bosgenot
-DESCRIPTION: · Roeselare\nUitslagen: https://militarychess.be/delcattos-b
- osgenot/participants-2026/\nSpelerspagina: https://torrewachter.github.io
- /elo/speler.html#Keirse_Steven
-LOCATION:Roeselare
-URL:https://militarychess.be/delcattos-bosgenot/participants-2026/
-END:VEVENT
 END:VCALENDAR

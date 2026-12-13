@@ -66,6 +66,16 @@ DESCRIPTION:Het Schuurtje\, Klokke Roelandstraat 38B\, Roeselare\nSpelersp
 LOCATION:Het Schuurtje\, Klokke Roelandstraat 38B\, Roeselare
 END:VEVENT
 BEGIN:VEVENT
+UID:h119y4@torrewachters
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Brussels:20261024T140000
+DTEND;TZID=Europe/Brussels:20261024T180000
+SUMMARY:Clubkampioenschap Reeks 2B\, ronde 4
+DESCRIPTION:met zwart tegen Ayron Vande Kerckhove: verloren\nSpelerspagina
+ : https://torrewachter.github.io/elo/speler.html#Santy_Tim
+LOCATION:Café Den Arend\, Polenplein 1\, Roeselare
+END:VEVENT
+BEGIN:VEVENT
 UID:h119y5@torrewachters
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=Europe/Brussels:20261031T140000

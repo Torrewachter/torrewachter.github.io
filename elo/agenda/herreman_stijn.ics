@@ -86,6 +86,16 @@ DESCRIPTION:met zwart tegen Jan Feys: verloren\nSpelerspagina: https://tor
 LOCATION:Café Den Arend\, Polenplein 1\, Roeselare
 END:VEVENT
 BEGIN:VEVENT
+UID:18vpc64@torrewachters
+DTSTAMP:20260101T000000Z
+DTSTART;TZID=Europe/Brussels:20261107T140000
+DTEND;TZID=Europe/Brussels:20261107T180000
+SUMMARY:Clubkampioenschap Reeks 1B\, ronde 6
+DESCRIPTION:met wit tegen Pauwel Deblauwe: verloren\nSpelerspagina: https:
+ //torrewachter.github.io/elo/speler.html#Herreman_Stijn
+LOCATION:Café Den Arend\, Polenplein 1\, Roeselare
+END:VEVENT
+BEGIN:VEVENT
 UID:18vpc65@torrewachters
 DTSTAMP:20260101T000000Z
 DTSTART;TZID=Europe/Brussels:20261121T140000
