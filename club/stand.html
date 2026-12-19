@@ -114,6 +114,12 @@ td.de .na,td.de .todo{white-space:normal;display:inline-block;max-width:16ch;tex
 .wa-t{text-align:right;overflow-wrap:anywhere}.wa-t.r{text-align:left}.wa-m.me .wa-t{font-weight:700}
 .wa select,.wa button{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
 .wa button{cursor:pointer}.wa-on{color:var(--accent);font-weight:700}
+.swk{margin-left:12px;font:600 13px var(--body);padding:3px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg);cursor:pointer;vertical-align:middle}
+.swk:hover{border-color:var(--accent)}.swk[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.swar-aan section>*:not(h2):not(.swf),.swar-aan>*:not(section){display:none!important}
+.swf iframe{display:block;width:100%;min-height:420px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.swl{font-size:14px;margin:6px 0 10px}.swl span{color:var(--muted)}
+@media print{.swk{display:none}}
 .tabs a[aria-current="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
 .back{font-size:14px;color:var(--accent);text-decoration:none;font-weight:600}.back:hover{text-decoration:underline}
 </style>
@@ -152,7 +158,7 @@ td.de .na,td.de .todo{white-space:normal;display:inline-block;max-width:16ch;tex
 <script>window.ONLINE=/^https?:$/.test(location.protocol)</script>
 <script src="../elo/data-elo.js?v=e9f1003941"></script>
 <script src="../elo/elo-verwerk.js?v=a82bb112b0"></script>
-<script src="data-club.js?v=2e47615b26"></script>
+<script src="data-club.js?v=4f34f57db1"></script>
 <script src="data-interclub.js?v=91518caa97"></script>
 <script src="verwerk.js?v=ef349255c3"></script>
 <script>
@@ -290,6 +296,24 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dat
 document.addEventListener('click',e=>{const el=e.target;if(!el.dataset||!el.dataset.reset)return;WA[el.dataset.k].res={};waRender(el.dataset.k)});
 // een link met #r1B (of #1B) zet die reeks bovenaan; zonder de gewone volgorde
 let CUR=null;
+/* per reeks een knop om te wisselen tussen de stand van deze site en de oorspronkelijke SWAR-pagina (uit data-club.js: de KBSB-site laat zich niet in een andere pagina tonen) */
+const SWB=(window.BRON_CLUB&&BRON_CLUB.swar)||{},SWU=(window.BRON_CLUB&&BRON_CLUB.swarurl)||{},SWA=new Set();
+const swDec=b=>{try{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new TextDecoder('utf-8').decode(u)}catch(e){return ''}};
+function swToep(){for(const w of all.querySelectorAll(':scope>div[id^="w"]')){const k=w.id.slice(1),sec=w.querySelector('section'),h=sec&&sec.querySelector('h2');if(!SWB[k]||!h)continue;
+  let b=h.querySelector('.swk');if(!b){b=document.createElement('button');b.type='button';b.className='swk';b.dataset.k=k;h.appendChild(b)}
+  const aan=SWA.has(k),tk=aan?'⇄ terug naar de site':'⇄ SWAR';if(b.textContent!==tk)b.textContent=tk;b.title=aan?'terug naar de stand op deze site':'toon de oorspronkelijke SWAR-pagina van deze reeks';b.setAttribute('aria-pressed',String(aan));
+  w.classList.toggle('swar-aan',aan);
+  let f=sec.querySelector('.swf');
+  if(aan&&!f){f=document.createElement('div');f.className='swf';const u=SWU[k]||'';
+    f.innerHTML=(u?'<p class="swl"><a href="'+u.replace(/"/g,'&quot;')+'" target="_blank" rel="noopener">SWAR-pagina op de KBSB-site openen ↗</a> <span>(stand van het laatste bijwerken)</span></p>':'')+'<iframe sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" title="SWAR-pagina reeks '+k+'"></iframe>';
+    const fr=f.querySelector('iframe'),basis=u?u.replace(/[^\/]*$/,''):'https://frbe-kbsb.be/sites/manager/Swar/SwarResults/309/';
+    fr.onload=()=>{try{const d=fr.contentDocument;fr.style.height=(d.documentElement.scrollHeight+24)+'px';
+      /* de knoppen R1 ... R9, Kaarten (#...): binnen de pagina blijven en naar dat deel scrollen */
+      d.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();const id=decodeURIComponent(a.getAttribute('href').slice(1)),el=d.getElementById(id)||d.getElementsByName(id)[0];if(el)window.scrollTo({top:fr.getBoundingClientRect().top+window.scrollY+el.getBoundingClientRect().top-70,behavior:'smooth'})}))}catch(e){}};
+    fr.srcdoc=swDec(SWB[k]).replace(/<head[^>]*>/i,m=>m+'<base href="'+basis+'" target="_blank">');sec.appendChild(f)}
+  if(f&&f.hidden===aan)f.hidden=!aan}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.swk');if(!b)return;const k=b.dataset.k;if(SWA.has(k))SWA.delete(k);else SWA.add(k);swToep()});
+new MutationObserver(()=>swToep()).observe(all,{childList:true,subtree:true});
 function renderAll(){const ks=ORD(Object.keys(RAW));const raw=decodeURIComponent(location.hash||'').replace(/^#/,'');const m=raw.match(/^r?([^~]+)(?:~(.+))?$/);const h=m?(ks.find(k=>k.toUpperCase()===m[1].toUpperCase())||''):'';
   /* zonder #: eerst de reeks die nog bezig is (bij een finale dus de finale), liefst die van de gekozen speler */
   const sp=x=>x.split('|'),open=ks.filter(k=>RAW[k].r.some(x=>sp(x)[2]==='-'&&sp(x)[3]!=='Bye')),mijn=open.filter(k=>RAW[k].r.some(x=>sp(x)[0]===HL()||sp(x)[3]===HL()));
