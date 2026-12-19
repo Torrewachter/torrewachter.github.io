@@ -101,7 +101,7 @@ const TPN=['standaard','rapid','blitz'];
 const ddmm=d=>d.slice(8,10)+'/'+d.slice(5,7);
 let clubInfo=[];
 /* gekoppelde toernooien (instellingen.txt: toernooi <naam> = <adres>), voor het overzicht op elo.html */
-const TOERN={};const tInfo=(naam,soort)=>{const t=(TOERN[naam]??={naam,soort,url:(B.toernooien||{})[naam]||'',rondes:0,partijen:0,sp:new Set(),laatste:'',opm:[]});if(soort&&!t.soort)t.soort=soort;return t};
+const TOERN={};const tInfo=(naam,soort)=>{const t=(TOERN[naam]??={naam,soort,url:(B.toernooien||{})[naam]||'',rondes:0,partijen:0,sp:new Set(),laatste:'',opm:[],spu:{}});if(soort&&!t.soort)t.soort=soort;return t};
 const isLid=n=>{const id=idOf(n);return !!(id&&LED[id]&&LED[id].club===club)};
 /* clublid of gevolgde speler (extern): voor de volgende partij */
 const isVolg=n=>{const id=idOf(n);return !!(id&&LED[id]&&(LED[id].club===club||LED[id].ext))};
@@ -130,6 +130,8 @@ for(const [k,b64] of Object.entries(B.swar||{})){if(/^[OCF]:/.test(k))continue;c
     const T=d.querySelector('table.pairings');if(!T){fouten.push('OpenResults '+naam+' ronde '+rn+': geen paringen gevonden');continue}
     for(const tr of T.querySelectorAll('tbody tr')){const nm=q=>{const e=tr.querySelector(q);return e?e.textContent.replace(/\s+/g,' ').trim():''};
       const a=nm('.seat-white .name')||nm('.seat-white'),b=nm('.seat-black .name')||nm('.seat-black');if(!a||!b)continue;
+      /* link naar de pagina van het clublid in dit toernooi (in plaats van de hoofdpagina van het toernooi) */
+      {const og=(/^https?:\/\/[^\/]+/.exec(urlT(naam))||[''])[0];for(const [me,q] of [[a,'.seat-white a.player'],[b,'.seat-black a.player']]){const e=tr.querySelector(q);if(og&&e&&e.getAttribute('href')&&(isLid(me)||idOf(me)))tInfo(naam,'OpenResults').spu[me]=og+e.getAttribute('href')}}
       const R=[...tr.querySelectorAll('td.col-rating')].map(x=>parseInt(x.textContent,10)||0);const ra=rNu(a,dt,R[0]||0,tpO),rb=rNu(b,dt,R[1]||0,tpO);
       const res=(nm('.col-result .token')||nm('.col-result')).replace(/\s+/g,'').replace(/½/g,'1/2');
       const sa=res==='1-0'?1:res==='0-1'?0:res==='1/2-1/2'?.5:null;
@@ -178,7 +180,7 @@ function tempoVan(x){x=String(x||'').toLowerCase();if(!x)return null;if(/blitz/.
             continue}   /* nog te spelen (volgende partij), forfait (+ - -) of bye */
           const rOf=i=>{if(!rt.length)return 0;const j=rt.reduce((x,y)=>Math.abs(y-i)<Math.abs(x-i)?y:x);return parseInt(c[j],10)||0};const ra0=rOf(iW),rb0=rOf(iB);
           const fa=FID[a]||(iNw>=0&&FID['#'+c[iNw]])||'',fb=FID[b]||(iNb>=0&&FID['#'+c[iNb]])||'';
-          const ida=idCR(a,fa),idb=idCR(b,fb);const leden=[ida,idb].filter(id=>id&&LED[id].club===club).map(id=>LED[id].n);const ra=ida?rNu(LED[ida].n,dt,ra0,tpC):ra0,rb=idb?rNu(LED[idb].n,dt,rb0,tpC):rb0;
+          const ida=idCR(a,fa),idb=idCR(b,fb);for(const [id,j] of [[ida,iW],[idb,iB]]){const e=id&&tr.cells[j]&&tr.cells[j].querySelector('a[href*="snr="]');if(e)t.spu[LED[id].n]=e.getAttribute('href')}const leden=[ida,idb].filter(id=>id&&LED[id].club===club).map(id=>LED[id].n);const ra=ida?rNu(LED[ida].n,dt,ra0,tpC):ra0,rb=idb?rNu(LED[idb].n,dt,rb0,tpC):rb0;
           telT(naam,rn,dt,leden);if(tot&&dt<=tot)continue;const when=dt>vandaag?'vooraf (r'+rn+')':ddmm(dt);
           for(const [id,rm,op,ro,sc] of [[ida,ra,b,rb,sa],[idb,rb,a,ra,1-sa]]){if(!id)continue;const me=LED[id].n;const K=Kof(me,rm,tpC);add(me,{d:when,dt,tour:naam+' r'+rn,o:op,or:ro||null,ro:rm||null,r:sc,K,tp:tpC,chg:(rm&&ro)?Math.round(K*(sc-Ex(rm,ro))*10)/10:null})}}}}
     if(t.rondes)clubInfo.push(naam+' (tot ronde '+t.rondes+')')}}
@@ -270,7 +272,7 @@ const anm=n=>{const w=String(n||'').split(',')[0].normalize('NFD').replace(/[\u0
 for(const f of fouten){const m=/^toernooi (.+?) : (.*)$/.exec(f);if(m)tInfo(m[1]).opm.push(m[2])}
 for(const [n,u] of Object.entries(B.toernooien||{}))tInfo(n);
 for(const t of Object.values(TOERN))if(!t.rondes&&!t.opm.length)t.opm.push('nog geen rondes met uitslagen');
-const toernooien=Object.values(TOERN).map(t=>({verwerkt:VWK[t.naam]||0,naam:t.naam,soort:t.soort||(/chess-results/i.test(t.url)?'chess-results':/echecs\.asso\.fr/i.test(t.url)?'FFE':/openresults/i.test(t.url)?'OpenResults':t.url?'SWAR':''),url:t.url,rondes:t.rondes,partijen:t.partijen,spelers:[...t.sp],laatste:t.laatste,opm:t.opm})).sort((a,b)=>a.naam.localeCompare(b.naam,'nl'));
+const toernooien=Object.values(TOERN).map(t=>({verwerkt:VWK[t.naam]||0,naam:t.naam,soort:t.soort||(/chess-results/i.test(t.url)?'chess-results':/echecs\.asso\.fr/i.test(t.url)?'FFE':/openresults/i.test(t.url)?'OpenResults':t.url?'SWAR':''),url:t.url,rondes:t.rondes,partijen:t.partijen,spelers:[...t.sp],laatste:t.laatste,opm:t.opm,spu:t.spu})).sort((a,b)=>a.naam.localeCompare(b.naam,'nl'));
 /* alleen wat nog moet komen of vandaag bezig is (een oude ronde zonder uitslag is een vergeten uitslag, geen volgende partij) */
 const volgend={};for(const [n,L] of Object.entries(VOLG)){const M2=L.filter(x=>x.dt>=vandaag||(TOERN[x.tour]&&TOERN[x.tour].laatste<=x.dt));if(M2.length)volgend[n]=M2.sort((x,y)=>x.dt.localeCompare(y.dt))}
 window.ELO={verwerkt,rNu,volgend,extern,verwerktPer:VWK,partijen:FP,toernooien,studie:STUDIE,tijd:B.tijd||'',vanaf,laatste,maanden:M,leden,club,seizoen,tot,fouten,clubInfo,icInfo,vandaag};

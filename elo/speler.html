@@ -122,10 +122,10 @@ html.online .pdfbtn{background:transparent;color:inherit;border:1px solid rgba(1
 <script>window.ONLINE=/^https?:$/.test(location.protocol)</script>
 <script src="data-elo.js?v=e9f1003941"></script>
 <script src="partijen-elo.js?v=e2087a950e"></script>
-<script src="elo-verwerk.js?v=4fead44364"></script>
-<script src="../club/data-club.js?v=3e06571628"></script>
+<script src="elo-verwerk.js?v=a82bb112b0"></script>
+<script src="../club/data-club.js?v=13306cb55f"></script>
 <script src="../club/data-interclub.js?v=91518caa97"></script>
-<script src="../club/data-partijen.js?v=4008bd2e6e"></script>
+<script src="../club/data-partijen.js?v=44f63fb758"></script>
 <script src="../club/verwerk.js?v=ef349255c3"></script>
 <script src="clubsite.js?v=550e6e3926"></script>
 <script>if(window.ONLINE)document.write('<script src="filmpjes.js?u='+Math.floor(Date.now()/600000)+'"><\/script>')</script>
@@ -343,12 +343,14 @@ function eloWat(s,a){const m=s.m;if(!m)return '';const ro=m.s[0][M.length-1];if(
   const r=(m.rest||[]).find(x=>a.o&&nrm(x.o||'')===nrm(a.o));const K=(r&&r.K)||(m.games[0].length?m.games[0][m.games[0].length-1].K:null)||(m.pend||[]).map(x=>x.K).find(Boolean);if(!K)return '';
   const e=1/(1+10**(Math.max(-400,Math.min(400,a.or-ro))/400)),f=x=>(x>0?'+':x<0?'−':'±')+Math.abs(Math.round(x*10)/10).toFixed(1).replace('.',',');
   return `<div class="elowat" title="Volgens de FIDE-formule met je rating van de lijst ${mlab(M[M.length-1])} (${ro}), de rating van je tegenstander (${a.or}) en K-factor ${K}">Elo: winst <span class="up">${f(K*(1-e))}</span> · remise <span class="${.5-e>=0?'up':'down'}">${f(K*(.5-e))}</span> · verlies <span class="down">${f(-K*e)}</span></div>`}
+/* link naar de eigen pagina van de speler in het toernooi (OpenResults, chess-results); anders de hoofdpagina van het toernooi */
+function spU(t,n){const m=t.spu||{};const k=Object.keys(m).find(x=>nrm(x)===nrm(n));return k?m[k]:t.url}
 function agendaDeel(s){const A=agendaItems(s,false);
   const li=a=>`<li><span class="when">${a.lab?a.lab:a.bezig?'nu bezig':a.d?dlong(a.d):'<span class="warn">in te halen</span>'}</span><span class="what"><b>${esc(a.what)}</b><span>${esc(a.detail)}${a.link?` · <a href="${esc(a.link)}" target="_blank" rel="noopener">uitslagen</a>`:''}</span>${a.warn?`<em>${esc(a.warn)}</em>`:''}${a.or?eloWat(s,a):''}${a.o?kenTegen(s,a):''}</span></li>`;
   const N=5,kom=A.length?`<ul class="agenda">${A.slice(0,N).map(li).join('')}</ul>${A.length>N?`<details><summary class="na" style="cursor:pointer">nog ${A.length-N} later</summary><ul class="agenda">${A.slice(N).map(li).join('')}</ul></details>`:''}`:'<p class="na">Geen geplande partijen bekend.</p>';
   /* gekoppelde toernooien waarin hij speelde */
   const T=((E&&E.toernooien)||[]).filter(t=>(t.spelers||[]).some(n=>nrm(n)===nrm(s.n)));
-  const tt=T.length?`<div class="board"><table><thead><tr><th class="l">Toernooi</th><th class="l">Site</th><th>Rondes</th><th class="l">Laatste ronde</th><th class="l">Op een FIDE-lijst</th></tr></thead><tbody>${T.map(t=>`<tr><td class="l tw">${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.naam)}</a>`:esc(t.naam)}</td><td class="l na">${esc(t.soort)}</td><td>${t.rondes||'–'}</td><td class="l">${t.laatste?dkort(t.laatste):''}</td><td class="l">${t.verwerkt?(t.verwerkt>=t.partijen?'ja':t.verwerkt+' van '+t.partijen+' partijen'):'<span class="na">nog niet</span>'}</td></tr>`).join('')}</tbody></table></div>`:'';
+  const tt=T.length?`<div class="board"><table><thead><tr><th class="l">Toernooi</th><th class="l">Site</th><th>Rondes</th><th class="l">Laatste ronde</th><th class="l">Op een FIDE-lijst</th></tr></thead><tbody>${T.map(t=>`<tr><td class="l tw">${t.url?`<a href="${esc(spU(t,s.n))}" target="_blank" rel="noopener">${esc(t.naam)}</a>`:esc(t.naam)}</td><td class="l na">${esc(t.soort)}</td><td>${t.rondes||'–'}</td><td class="l">${t.laatste?dkort(t.laatste):''}</td><td class="l">${t.verwerkt?(t.verwerkt>=t.partijen?'ja':t.verwerkt+' van '+t.partijen+' partijen'):'<span class="na">nog niet</span>'}</td></tr>`).join('')}</tbody></table></div>`:'';
   return `<section><h2>Volgende partijen en toernooien</h2><div class="card">${kom}${agKnop(s)}</div>${tt?`<h3>Gekoppelde toernooien</h3>${tt}`:''}</section>`}
 
 /* ---------- agenda op de gsm: een agenda (.ics) per speler; meldingen.js zet die na elk bijwerken op de website (elo/agenda/...) ---------- */
