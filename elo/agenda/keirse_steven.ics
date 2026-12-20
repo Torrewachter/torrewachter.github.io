@@ -135,4 +135,65 @@ DESCRIPTION:met wit tegen Korneel Baert: gewonnen\nSpelerspagina: https://
  torrewachter.github.io/elo/speler.html#Keirse_Steven
 LOCATION:Café Den Arend\, Polenplein 1\, Roeselare
 END:VEVENT
+BEGIN:VEVENT
+UID:6ayn7l@torrewachters
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+TRANSP:TRANSPARENT
+SUMMARY:Interclub KRST 1\, ronde 6
+DESCRIPTION:thuis tegen Wetteren 3 · de opstelling is nog niet gekend\nSp
+ elerspagina: https://torrewachter.github.io/elo/speler.html#Keirse_Steven
+END:VEVENT
+BEGIN:VEVENT
+UID:6ayn7k@torrewachters
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+TRANSP:TRANSPARENT
+SUMMARY:Interclub KRST 1\, ronde 7
+DESCRIPTION:uit bij Tielt 1 · de opstelling is nog niet gekend\nSpelerspa
+ gina: https://torrewachter.github.io/elo/speler.html#Keirse_Steven
+END:VEVENT
+BEGIN:VEVENT
+UID:6ayn7z@torrewachters
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+TRANSP:TRANSPARENT
+SUMMARY:Interclub KRST 1\, ronde 8
+DESCRIPTION:uit bij Rapid Aalter 1 · de opstelling is nog niet gekend\nSp
+ elerspagina: https://torrewachter.github.io/elo/speler.html#Keirse_Steven
+END:VEVENT
+BEGIN:VEVENT
+UID:6ayn7y@torrewachters
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+TRANSP:TRANSPARENT
+SUMMARY:Interclub KRST 1\, ronde 9
+DESCRIPTION:thuis tegen KOSK 3 · de opstelling is nog niet gekend\nSpeler
+ spagina: https://torrewachter.github.io/elo/speler.html#Keirse_Steven
+END:VEVENT
+BEGIN:VEVENT
+UID:1tzj65y@torrewachters
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+TRANSP:TRANSPARENT
+SUMMARY:Interclub KRST 1\, ronde 10
+DESCRIPTION:uit bij Izegem 1 · de opstelling is nog niet gekend\nSpelersp
+ agina: https://torrewachter.github.io/elo/speler.html#Keirse_Steven
+END:VEVENT
+BEGIN:VEVENT
+UID:1tzj65z@torrewachters
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+TRANSP:TRANSPARENT
+SUMMARY:Interclub KRST 1\, ronde 11
+DESCRIPTION:thuis tegen de Mercatel 2 · de opstelling is nog niet gekend\
+ nSpelerspagina: https://torrewachter.github.io/elo/speler.html#Keirse_Ste
+ ven
+END:VEVENT
 END:VCALENDAR

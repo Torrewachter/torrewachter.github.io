@@ -67,16 +67,6 @@ DESCRIPTION:Spelerspagina: https://torrewachter.github.io/elo/speler.html#
  Keirse_Quinten
 END:VEVENT
 BEGIN:VEVENT
-UID:pwqkgx@torrewachters
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261221
-TRANSP:TRANSPARENT
-SUMMARY:Interclub KRST 1\, ronde 5
-DESCRIPTION:uit bij Oudenaarde 1 · de opstelling is nog niet gekend\nSpel
- erspagina: https://torrewachter.github.io/elo/speler.html#Keirse_Quinten
-END:VEVENT
-BEGIN:VEVENT
 UID:pwqkgy@torrewachters
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270131

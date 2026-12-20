@@ -79,17 +79,6 @@ DESCRIPTION:thuis tegen KBSK Brugge 3 · bord 4 tegen Subedei Budaev: gewo
  ens_Yannick
 END:VEVENT
 BEGIN:VEVENT
-UID:ex5jxq@torrewachters
-DTSTAMP:20260101T000000Z
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261221
-TRANSP:TRANSPARENT
-SUMMARY:Interclub KRST 1\, ronde 5
-DESCRIPTION:uit bij Oudenaarde 1 · de opstelling is nog niet gekend\nSpel
- erspagina: https://torrewachter.github.io/elo/speler.html#Renckens_Yannic
- k
-END:VEVENT
-BEGIN:VEVENT
 UID:ex5jxp@torrewachters
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270131
