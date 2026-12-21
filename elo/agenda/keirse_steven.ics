@@ -136,6 +136,17 @@ DESCRIPTION:met wit tegen Korneel Baert: gewonnen\nSpelerspagina: https://
 LOCATION:Café Den Arend\, Polenplein 1\, Roeselare
 END:VEVENT
 BEGIN:VEVENT
+UID:6ayn7m@torrewachters
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+TRANSP:TRANSPARENT
+SUMMARY:Interclub KRST 1\, ronde 5
+DESCRIPTION:uit bij Oudenaarde 1 · bord 2 tegen Lucas Busselen: verloren\
+ nSpelerspagina: https://torrewachter.github.io/elo/speler.html#Keirse_Ste
+ ven
+END:VEVENT
+BEGIN:VEVENT
 UID:6ayn7l@torrewachters
 DTSTAMP:20260101T000000Z
 DTSTART;VALUE=DATE:20270131
